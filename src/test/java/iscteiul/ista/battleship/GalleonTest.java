@@ -49,7 +49,7 @@ class GalleonTest {
 
         assertAll(
                 "Galleon NORTH Positioning Check",
-                () -> assertEquals(SHIP_SIZE, positions.size(), "Error: expected size " + SHIP_SIZE + ", but got " + positions.size()),
+                () -> assertTrue(SHIP_SIZE == positions.size()),
                 () -> assertEquals(expectedPositions, positions, "Error: positions geradas para NORTH estavam incorretas.")
         );
     }

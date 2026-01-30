@@ -1,22 +1,39 @@
-/**
- *
- */
 package iscteiul.ista.battleship;
 
+/**
+ * Representa um navio do tipo Galeão no jogo.
+ * <p>
+ * Um Galeão ocupa um total de {@value #SIZE} posições e tem uma forma geométrica
+ * específica dependendo da sua orientação.
+ */
 public class Galleon extends Ship {
+
+    /**
+     * O tamanho fixo do Galeão (número de células ocupadas).
+     */
     private static final Integer SIZE = 5;
+
+    /**
+     * O nome identificador deste tipo de navio.
+     */
     private static final String NAME = "Galeao";
 
     /**
-     * @param bearing
-     * @param pos
+     * Constrói uma nova instância de um Galeão.
+     * * @param bearing A orientação cardeal do navio (Norte, Sul, Este, Oeste).
+     * Este valor é passado para a superclasse e corresponde ao atributo {@link Ship#bearing}.
+     * @param pos     A posição inicial de referência (proa) no grelha.
+     * Este valor é passado para a superclasse e corresponde ao atributo {@link Ship#pos}.
+     * @throws IllegalArgumentException Se a orientação (bearing) for nula ou inválida.
      */
     public Galleon(Compass bearing, IPosition pos) throws IllegalArgumentException {
+        // Passa o NOME estático, e os argumentos recebidos para a superclasse Ship
         super(Galleon.NAME, bearing, pos);
 
         if (bearing == null)
             throw new NullPointerException("ERROR! invalid bearing for the galleon");
 
+        // Define a forma do navio com base na orientação
         switch (bearing) {
             case NORTH:
                 fillNorth(pos);
@@ -36,9 +53,9 @@ public class Galleon extends Ship {
         }
     }
 
-    /*
-     * (non-Javadoc)
-     *
+    /**
+     * Obtém o tamanho total do navio.
+     * * @return O número de posições ocupadas, que é sempre {@value #SIZE} para o Galeão.
      * @see battleship.Ship#getSize()
      */
     @Override
@@ -46,6 +63,10 @@ public class Galleon extends Ship {
         return Galleon.SIZE;
     }
 
+    /**
+     * Preenche as posições do navio quando orientado para Norte.
+     * @param pos A posição de referência.
+     */
     private void fillNorth(IPosition pos) {
         for (int i = 0; i < 3; i++) {
             getPositions().add(new Position(pos.getRow(), pos.getColumn() + i));
@@ -54,6 +75,10 @@ public class Galleon extends Ship {
         getPositions().add(new Position(pos.getRow() + 2, pos.getColumn() + 1));
     }
 
+    /**
+     * Preenche as posições do navio quando orientado para Sul.
+     * @param pos A posição de referência.
+     */
     private void fillSouth(IPosition pos) {
         for (int i = 0; i < 2; i++) {
             getPositions().add(new Position(pos.getRow() + i, pos.getColumn()));
@@ -63,6 +88,10 @@ public class Galleon extends Ship {
         }
     }
 
+    /**
+     * Preenche as posições do navio quando orientado para Este.
+     * @param pos A posição de referência.
+     */
     private void fillEast(IPosition pos) {
         getPositions().add(new Position(pos.getRow(), pos.getColumn()));
         for (int i = 1; i < 4; i++) {
@@ -71,6 +100,10 @@ public class Galleon extends Ship {
         getPositions().add(new Position(pos.getRow() + 2, pos.getColumn()));
     }
 
+    /**
+     * Preenche as posições do navio quando orientado para Oeste.
+     * @param pos A posição de referência.
+     */
     private void fillWest(IPosition pos) {
         getPositions().add(new Position(pos.getRow(), pos.getColumn()));
         for (int i = 1; i < 4; i++) {
@@ -79,7 +112,12 @@ public class Galleon extends Ship {
         getPositions().add(new Position(pos.getRow() + 2, pos.getColumn()));
     }
 
+    /**
+     * Obtém o nome do tipo de navio.
+     * * @return O nome "Galeao".
+     */
+    @Override
     public String getName() {
-        return  NAME;
+        return NAME;
     }
 }
